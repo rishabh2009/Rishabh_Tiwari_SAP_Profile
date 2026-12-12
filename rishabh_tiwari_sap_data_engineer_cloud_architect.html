@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishabh Tiwari — SAP Data Engineer & Cloud Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#0B0F17',
+                        surface: '#111827',
+                        surfaceElevated: '#161F30',
+                        borderSubtle: '#1F2937',
+                        borderHover: '#374151',
+                        textPrimary: '#F3F4F6',
+                        textSecondary: '#9CA3AF',
+                        accentSky: '#38BDF8',
+                        accentDeep: '#0EA5E9',
+                        emeraldBadge: '#10B981',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle structural dot grid background */
+        .bg-architectural-grid {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .card-editorial {
+            background-color: #111827;
+            border: 1px solid #1F2937;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-editorial:hover {
+            background-color: #161F30;
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(56, 189, 248, 0.08);
+        }
+
+        .nav-blur {
+            background-color: rgba(11, 15, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="bg-bgMain text-textPrimary antialiased selection:bg-accentSky/20 selection:text-accentSky">
+
+    <!-- Sticky Minimalist Navigation -->
+    <header class="sticky top-0 z-50 nav-blur border-b border-borderSubtle">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Left Brand -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <span class="w-8 h-8 rounded-lg bg-surfaceElevated border border-borderSubtle flex items-center justify-center font-mono text-xs font-semibold text-accentSky group-hover:border-accentSky/50 transition-colors">
+                        RT
+                    </span>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-textPrimary">
+                        Rishabh Tiwari
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-textSecondary hover:text-accentSky transition-colors">Home</a>
+                    <a href="#credentials" class="text-sm font-medium text-textSecondary hover:text-accentSky transition-colors">Credentials</a>
+                    <a href="#projects" class="text-sm font-medium text-textSecondary hover:text-accentSky transition-colors">Experience & Pipelines</a>
+                    <a href="#skills" class="text-sm font-medium text-textSecondary hover:text-accentSky transition-colors">Skills & Stack</a>
+                    <a href="#contact" class="text-sm font-medium px-3.5 py-1.5 rounded-lg bg-surfaceElevated border border-borderSubtle text-textPrimary hover:border-accentSky/50 hover:text-accentSky transition-all">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden p-2 rounded-lg text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated border border-transparent hover:border-borderSubtle transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-borderSubtle px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated">Home</a>
+            <a href="#credentials" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated">Credentials</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated">Experience & Pipelines</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated">Skills & Stack</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-accentSky bg-surfaceElevated/60 border border-borderSubtle">Contact</a>
+        </div>
+    </header>
+
+    <main class="bg-architectural-grid">
+        <!-- 1. Hero Section (#home) -->
+        <section id="home" class="pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-borderSubtle">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: Narrative & CTAs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-surface border border-borderSubtle">
+                            <span class="w-2 h-2 rounded-full bg-emeraldBadge animate-pulse"></span>
+                            <span class="font-mono text-[11px] sm:text-xs tracking-wider text-accentSky uppercase">
+                                SAP DATASPHERE - BDC CONSULTANT | SAP DATA ENGINEER • BANGALORE, INDIA
+                            </span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-textPrimary">
+                            SAP Data Engineer &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentSky to-accentDeep">Cloud Architect</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-textSecondary leading-relaxed max-w-2xl">
+                            Nearly 3 years of experience architecting scalable, enterprise-grade data platforms across three-tier landscapes (Dev, QA, Prod). Specialized in end-to-end data engineering—from hybrid SAP/non-SAP ingestion, ETL pipeline optimization, and dynamic SQL tuning (cutting query latency by up to 70%) to building high-performance calculation views and governed data products for 4,000+ global users across Power BI, SAP Analytics Cloud (SAC), and Tableau.
+                        </p>
+
+                        <!-- Primary CTAs -->
+                        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                            <a href="#projects" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-accentDeep hover:bg-accentSky text-bgMain font-semibold text-sm transition-all shadow-lg shadow-accentDeep/15">
+                                <span>Featured Architectures</span>
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                </svg>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/rishabh0802/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElevated text-textPrimary border border-borderSubtle hover:border-accentSky/50 font-medium text-sm transition-all">
+                                <svg class="w-4 h-4 mr-2 text-accentSky" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                                <span>LinkedIn ↗</span>
+                            </a>
+
+                            <a href="mailto:rishabh4work2001@gmail.com" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElevated text-textPrimary border border-borderSubtle hover:border-accentSky/50 font-medium text-sm transition-all">
+                                <svg class="w-4 h-4 mr-2 text-accentSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Architectural Profile Card -->
+                    <div class="lg:col-span-5">
+                        <div class="card-editorial rounded-2xl p-6 sm:p-7 relative overflow-hidden">
+                            <!-- Subtle top accent bar -->
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accentSky via-accentDeep to-emeraldBadge"></div>
+
+                            <div class="flex items-center justify-between pb-6 border-b border-borderSubtle">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-14 h-14 rounded-xl bg-surfaceElevated border border-accentSky/30 flex items-center justify-center shadow-inner">
+                                        <span class="font-display font-extrabold text-xl text-accentSky tracking-tight">RT</span>
+                                    </div>
+                                    <div>
+                                        <h2 class="font-display font-bold text-lg text-textPrimary">Rishabh Tiwari</h2>
+                                        <p class="font-mono text-xs text-textSecondary flex items-center mt-0.5">
+                                            <svg class="w-3.5 h-3.5 mr-1 text-accentSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                            Bangalore, India
+                                        </p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-emeraldBadge/10 border border-emeraldBadge/30 font-mono text-[11px] font-medium text-emeraldBadge">
+                                    PROD READY
+                                </span>
+                            </div>
+
+                            <!-- Core Focus -->
+                            <div class="py-5 border-b border-borderSubtle">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-textSecondary mb-2">Core Architectural Focus</div>
+                                <div class="font-mono text-xs sm:text-sm text-accentSky bg-bgMain/80 border border-borderSubtle rounded-lg px-3.5 py-2.5">
+                                    SAP Datasphere • Business Data Cloud • SAP BW
+                                </div>
+                            </div>
+
+                            <!-- Key Impact Metrics Strip -->
+                            <div class="pt-5">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-textSecondary mb-3">Verified Production Benchmarks</div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                                    <div class="p-3 rounded-xl bg-bgMain/70 border border-borderSubtle">
+                                        <div class="font-display font-bold text-lg sm:text-xl text-textPrimary">4,000+</div>
+                                        <div class="font-mono text-[10px] leading-tight text-textSecondary mt-1">Global Users Supported</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-bgMain/70 border border-borderSubtle">
+                                        <div class="font-display font-bold text-lg sm:text-xl text-accentSky">70%</div>
+                                        <div class="font-mono text-[10px] leading-tight text-textSecondary mt-1">Query Latency Reduction</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-bgMain/70 border border-borderSubtle">
+                                        <div class="font-display font-bold text-lg sm:text-xl text-emeraldBadge">99.9%</div>
+                                        <div class="font-mono text-[10px] leading-tight text-textSecondary mt-1">Landscape Uptime</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-bgMain/70 border border-borderSubtle">
+                                        <div class="font-display font-bold text-lg sm:text-xl text-accentSky">80%</div>
+                                        <div class="font-mono text-[10px] leading-tight text-textSecondary mt-1">Faster Production RCA</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Core Credentials & Education Section (#credentials) -->
+        <section id="credentials" class="py-20 border-b border-borderSubtle">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="font-mono text-xs uppercase tracking-widest text-accentSky">01 // Verification &amp; Foundation</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-textPrimary mt-2">Core Credentials</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: SAP Certification -->
+                    <div class="card-editorial rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="p-2.5 rounded-xl bg-surfaceElevated border border-borderSubtle text-accentSky">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                    </svg>
+                                </span>
+                                <span class="font-mono text-[11px] text-textSecondary">CERTIFICATION</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-textPrimary">SAP Certified — Business Data Cloud</h3>
+                            <p class="font-mono text-xs text-accentSky mt-1">SAP Global Certification • Verified via Credly</p>
+                            <p class="text-sm text-textSecondary leading-relaxed mt-3">
+                                Professionally certified by SAP for understanding the core concepts of Business Data Cloud, tenant enablement, and governed enterprise data products.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-borderSubtle flex items-center justify-between gap-2">
+                            <a href="https://www.credly.com/badges/dd49525d-150b-4a82-9bd0-6c3700cbefce/linked_in_profile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-emeraldBadge/10 border border-emeraldBadge/30 hover:bg-emeraldBadge/20 font-mono text-xs font-medium text-emeraldBadge transition-colors">
+                                Verify Credly Badge ↗
+                            </a>
+                            <button onclick="openCertModal()" class="font-mono text-xs text-textSecondary hover:text-accentSky underline underline-offset-4 transition-colors">
+                                Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Enterprise Landscape Governance -->
+                    <div class="card-editorial rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="p-2.5 rounded-xl bg-surfaceElevated border border-borderSubtle text-accentSky">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                                    </svg>
+                                </span>
+                                <span class="font-mono text-[11px] text-textSecondary">GOVERNANCE</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-textPrimary">Enterprise Landscape Governance</h3>
+                            <p class="font-mono text-xs text-accentSky mt-1">4,000+ Global Users • 99.9% Uptime</p>
+                            <p class="text-sm text-textSecondary leading-relaxed mt-3">
+                                End-to-end ownership of three-tier Dev/QA/Prod tenant management, transport lifecycles, and RBAC compliance—cutting deployment failures by 70%.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-borderSubtle">
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surfaceElevated border border-borderSubtle font-mono text-xs text-accentSky">
+                                3-Tier Architecture Owner
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Education -->
+                    <div class="card-editorial rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="p-2.5 rounded-xl bg-surfaceElevated border border-borderSubtle text-accentSky">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                    </svg>
+                                </span>
+                                <span class="font-mono text-[11px] text-textSecondary">EDUCATION</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-textPrimary">B.E. in Computer Science</h3>
+                            <p class="font-mono text-xs text-accentSky mt-1">Chandigarh University, Punjab (2019–2023)</p>
+                            <p class="text-sm text-textSecondary leading-relaxed mt-3">
+                                Foundational engineering degree with strong grounding in database management systems, data warehousing, and distributed computing.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-borderSubtle">
+                            <span class="inline-flex items-center px-3 py-1.5 rounded-lg bg-surfaceElevated border border-borderSubtle font-mono text-xs text-textPrimary">
+                                CGPA: 7.96 / 10
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Pipelines & Enterprise Experience Section (#projects) -->
+        <section id="projects" class="py-20 border-b border-borderSubtle">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <span class="font-mono text-xs uppercase tracking-widest text-accentSky">02 // Architectural Case Studies</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-textPrimary mt-2">Featured Pipelines &amp; Experience</h2>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Flagship Architecture 1 -->
+                    <article class="card-editorial rounded-2xl p-6 sm:p-8 lg:p-10">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-md bg-emeraldBadge/10 border border-emeraldBadge/30 font-mono text-xs font-medium text-emeraldBadge">
+                                CURRENT ARCHITECTURE • THREE-TIER LANDSCAPE
+                            </span>
+                            <span class="font-mono text-xs text-textSecondary">
+                                Aug 2026 – Present • Bangalore
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-textPrimary">
+                            1. Enterprise Hybrid SAP BW &amp; Datasphere Platform
+                        </h3>
+                        <p class="font-mono text-xs sm:text-sm text-accentSky mt-1">
+                            Associate Consultant — Infosys Ltd | Bangalore
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 pt-6 border-t border-borderSubtle">
+                            <!-- Problem & Outcome Column -->
+                            <div class="lg:col-span-5 space-y-6">
+                                <div>
+                                    <h4 class="font-mono text-xs uppercase tracking-wider text-textSecondary mb-2">The Business Problem</h4>
+                                    <p class="text-sm text-textSecondary leading-relaxed">
+                                        Enterprise analytics teams required unified, consumption-ready reporting across fragmented SAP BW and non-SAP data sources without sacrificing semantic consistency or cross-environment release governance.
+                                    </p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-bgMain/80 border border-borderSubtle">
+                                    <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldBadge mb-2">The Operational Outcome</h4>
+                                    <p class="text-sm text-textPrimary leading-relaxed">
+                                        Delivered governed, low-latency semantic models directly into Power BI, accelerating self-service stakeholder reporting with strict Dev-to-Prod data validation.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Technical Blueprint Column -->
+                            <div class="lg:col-span-7">
+                                <h4 class="font-mono text-xs uppercase tracking-wider text-accentSky mb-3">The Technical Blueprint</h4>
+                                <ul class="space-y-3 text-sm text-textSecondary">
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">01</span>
+                                        <span>Architected end-to-end SAP Datasphere and SAP BW solutions across three-tier Dev, QA, and Prod landscapes.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">02</span>
+                                        <span>Integrated hybrid workflows between SAP BW and SAP Datasphere using BW Bridge and data flows to ingest, cleanse, and harmonize structured SAP and non-SAP data.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">03</span>
+                                        <span>Engineered multi-layered ETL transformation pipelines alongside graphical and SQL-based calculation views on curated layers.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">04</span>
+                                        <span>Enforced transport requests, cross-environment promotion workflows, and direct Power BI connections for self-service reporting.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-8 pt-5 border-t border-borderSubtle flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-[11px] text-textSecondary mr-2">STACK:</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP Datasphere</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP BW / BW Bridge</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Calculation Views</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">ETL Pipelines</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Power BI</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Transport Management</span>
+                        </div>
+                    </article>
+
+                    <!-- Flagship Architecture 2 -->
+                    <article class="card-editorial rounded-2xl p-6 sm:p-8 lg:p-10">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center px-3 py-1 rounded-md bg-accentSky/10 border border-accentSky/30 font-mono text-xs font-medium text-accentSky">
+                                FLAGSHIP MIGRATION • 4,000+ GLOBAL USERS
+                            </span>
+                            <span class="font-mono text-xs text-textSecondary">
+                                Jan 2024 – Aug 2026 • Bangalore
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-textPrimary">
+                            2. SAP Business Data Cloud (BDC) Migration &amp; Global Analytics Landscape
+                        </h3>
+                        <p class="font-mono text-xs sm:text-sm text-accentSky mt-1">
+                            SAP Datasphere - BDC Data Engineer — Bosch Global Software Technologies | Bangalore
+                        </p>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 pt-6 border-t border-borderSubtle">
+                            <!-- Problem & Outcome Column -->
+                            <div class="lg:col-span-5 space-y-6">
+                                <div>
+                                    <h4 class="font-mono text-xs uppercase tracking-wider text-textSecondary mb-2">The Business Problem</h4>
+                                    <p class="text-sm text-textSecondary leading-relaxed">
+                                        A global logistics platform serving 4,000+ users faced heavy query bottlenecks, high deployment friction, and the strategic need to transition legacy Datasphere tenants into SAP Business Data Cloud (BDC).
+                                    </p>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-bgMain/80 border border-borderSubtle">
+                                    <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldBadge mb-2">The Operational Outcome</h4>
+                                    <p class="text-sm text-textPrimary leading-relaxed">
+                                        Cut query execution time by <span class="text-accentSky font-semibold">70%</span>, improved data processing efficiency by <span class="text-accentSky font-semibold">60%</span>, reduced deployment failures by <span class="text-accentSky font-semibold">70%</span>, and resolved production RCAs <span class="text-accentSky font-semibold">80% faster</span> while maintaining <span class="text-emeraldBadge font-semibold">99.9% uptime</span> across 25+ real-time SAC dashboards.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Technical Blueprint Column -->
+                            <div class="lg:col-span-7">
+                                <h4 class="font-mono text-xs uppercase tracking-wider text-accentSky mb-3">The Technical Blueprint</h4>
+                                <ul class="space-y-3 text-sm text-textSecondary">
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">01</span>
+                                        <span>Led SAP Business Data Cloud (BDC) enablement and tenant migration from SAP Datasphere with full marketplace readiness and validation.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">02</span>
+                                        <span>Redesigned transformation flows and tuned dynamic SAP HANA SQL scripts to eliminate query execution bottlenecks.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">03</span>
+                                        <span>Configured secure S/4HANA and external source connectors, database users, and role-based access control (RBAC).</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="font-mono text-accentSky mr-3 mt-0.5">04</span>
+                                        <span>Integrated Datasphere semantic models with SAP Analytics Cloud (SAC) and delivered POCs for Tableau (JDBC/OData) and Collibra data catalog.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="mt-8 pt-5 border-t border-borderSubtle flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-[11px] text-textSecondary mr-2">STACK:</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP Business Data Cloud (BDC)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP Datasphere</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP HANA Dynamic SQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAC</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">S/4HANA</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">RBAC</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Collibra</span>
+                            <span class="px-2.5 py-1 rounded-md bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Tableau</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Technical Architecture & Skills Matrix (#skills) -->
+        <section id="skills" class="py-20 border-b border-borderSubtle">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-accentSky">03 // Capabilities Matrix</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-textPrimary mt-2">Technical Stack &amp; Governance</h2>
+                    </div>
+
+                    <!-- Interactive Category Filter Pills -->
+                    <div class="flex flex-wrap gap-2" id="skill-filters">
+                        <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg font-mono text-xs bg-accentSky/15 border border-accentSky/50 text-accentSky transition-all">
+                            All Domains (5)
+                        </button>
+                        <button data-filter="cloud" class="filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-surface border border-borderSubtle text-textSecondary hover:text-textPrimary transition-all">
+                            Cloud &amp; Eng
+                        </button>
+                        <button data-filter="modeling" class="filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-surface border border-borderSubtle text-textSecondary hover:text-textPrimary transition-all">
+                            Modeling &amp; SQL
+                        </button>
+                        <button data-filter="bi" class="filter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-surface border border-borderSubtle text-textSecondary hover:text-textPrimary transition-all">
+                            BI &amp; Gov
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5-Card Skill Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+                    <!-- Category 1 -->
+                    <div data-category="cloud" class="skill-card card-editorial rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-textPrimary">Data Engineering &amp; Cloud</h3>
+                            <span class="font-mono text-xs text-accentSky">01</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP Datasphere</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SAP BW (BW/4HANA, BW Bridge)</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-accentSky">SAP Business Data Cloud (BDC)</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">ETL Pipelines</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Data Warehousing</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Cloud Data Architecture</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div data-category="modeling" class="skill-card card-editorial rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-textPrimary">Data Modeling &amp; Processing</h3>
+                            <span class="font-mono text-xs text-accentSky">02</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Calculation Views</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Data Modeling</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Transformation Logic</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-emeraldBadge">Performance Tuning</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Data Pipelines</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div data-category="modeling" class="skill-card card-editorial rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-textPrimary">Programming &amp; Querying</h3>
+                            <span class="font-mono text-xs text-accentSky">03</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">SQL</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-accentSky">SAP HANA SQL</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Dynamic SQL Scripting</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Python</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4 -->
+                    <div data-category="bi" class="skill-card card-editorial rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-textPrimary">BI &amp; Visualization</h3>
+                            <span class="font-mono text-xs text-accentSky">04</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Power BI</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-accentSky">SAP Analytics Cloud (SAC)</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Tableau</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 5 (Spans 2 columns on desktop for clean balance) -->
+                    <div data-category="bi" class="skill-card card-editorial rounded-2xl p-6 md:col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-textPrimary">Data Integration &amp; Governance</h3>
+                            <span class="font-mono text-xs text-accentSky">05</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">JDBC</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">OData</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">APIs</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Cloud Integration</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary">Data Catalog</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Metadata Management</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textSecondary">Data Lineage</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-accentSky">Transport Management</span>
+                            <span class="px-2.5 py-1.5 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-emeraldBadge">RBAC Security</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact & Footer Section (#contact) -->
+        <section id="contact" class="py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="card-editorial rounded-2xl p-8 sm:p-10">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs uppercase tracking-widest text-accentSky">04 // Direct Channels</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-textPrimary mt-2">Contact</h2>
+                        <p class="text-sm sm:text-base text-textSecondary mt-3 leading-relaxed">
+                            Available for architectural discussions on SAP Datasphere, SAP Business Data Cloud (BDC) migrations, hybrid BW Bridge landscapes, and enterprise semantic modeling.
+                        </p>
+                    </div>
+
+                    <!-- Action Pill Buttons -->
+                    <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                        <!-- Email Pill (Copy + Mailto) -->
+                        <div class="inline-flex items-center rounded-xl bg-bgMain border border-borderSubtle hover:border-accentSky/50 transition-all overflow-hidden">
+                            <a href="mailto:rishabh4work2001@gmail.com" class="inline-flex items-center px-4 py-3 text-xs sm:text-sm font-mono text-textPrimary hover:text-accentSky transition-colors">
+                                <svg class="w-4 h-4 mr-2.5 text-accentSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                rishabh4work2001@gmail.com
+                            </a>
+                            <button onclick="copyToClipboard('rishabh4work2001@gmail.com', 'Email address copied to clipboard')" title="Copy Email" class="px-3 py-3 border-l border-borderSubtle text-textSecondary hover:text-accentSky hover:bg-surfaceElevated transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Phone Pill (Tel + Copy) -->
+                        <div class="inline-flex items-center rounded-xl bg-bgMain border border-borderSubtle hover:border-accentSky/50 transition-all overflow-hidden">
+                            <a href="tel:+918545843938" class="inline-flex items-center px-4 py-3 text-xs sm:text-sm font-mono text-textPrimary hover:text-accentSky transition-colors">
+                                <svg class="w-4 h-4 mr-2.5 text-accentSky" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                                +91 8545843938
+                            </a>
+                            <button onclick="copyToClipboard('+91 8545843938', 'Phone number copied to clipboard')" title="Copy Phone" class="px-3 py-3 border-l border-borderSubtle text-textSecondary hover:text-accentSky hover:bg-surfaceElevated transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn Pill -->
+                        <a href="https://www.linkedin.com/in/rishabh0802/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-3 rounded-xl bg-bgMain border border-borderSubtle hover:border-accentSky/50 text-xs sm:text-sm font-mono text-textPrimary hover:text-accentSky transition-all">
+                            <svg class="w-4 h-4 mr-2.5 text-accentSky" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            LinkedIn Profile ↗
+                        </a>
+
+                        <!-- SAP Certified BDC Pill -->
+                        <a href="https://www.credly.com/badges/dd49525d-150b-4a82-9bd0-6c3700cbefce/linked_in_profile" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-3 rounded-xl bg-emeraldBadge/10 border border-emeraldBadge/30 hover:bg-emeraldBadge/20 text-xs sm:text-sm font-mono text-emeraldBadge transition-all">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            SAP Certified — Business Data Cloud ↗
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Minimalist Footer -->
+                <footer class="mt-12 pt-8 border-t border-borderSubtle flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-textSecondary">
+                    <p>© 2026 Rishabh Tiwari. Engineered with structural architectural focus.</p>
+                    <p class="text-textSecondary/70">SAP Datasphere • Business Data Cloud • Bangalore, IN</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- SAP Certification Verification Modal -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bgMain/80 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSubtle rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeCertModal()" aria-label="Close modal" class="absolute top-5 right-5 p-1.5 rounded-lg text-textSecondary hover:text-textPrimary hover:bg-surfaceElevated transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-emeraldBadge/10 border border-emeraldBadge/30 font-mono text-[11px] font-medium text-emeraldBadge mb-4">
+                VERIFIED SAP GLOBAL CREDENTIAL
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-textPrimary">
+                SAP Certified — Business Data Cloud
+            </h3>
+            <p class="font-mono text-xs text-accentSky mt-1">Issued by SAP • Credential Holder: Rishabh Tiwari</p>
+
+            <div class="mt-4 p-4 rounded-xl bg-bgMain border border-borderSubtle space-y-2.5 text-sm text-textSecondary">
+                <p>
+                    Professionally certified by SAP for understanding the core concepts of <strong class="text-textPrimary">SAP Business Data Cloud (BDC)</strong>, including tenant enablement, governed data products, semantic modeling, and enterprise landscape integration.
+                </p>
+                <div class="pt-2 border-t border-borderSubtle/70 font-mono text-xs text-textSecondary break-all">
+                    <span class="text-accentSky">Badge ID:</span> dd49525d-150b-4a82-9bd0-6c3700cbefce
+                </div>
+            </div>
+
+            <!-- Interactive Verification Link Field -->
+            <div class="mt-5">
+                <label for="credly-url-input" class="block font-mono text-[11px] uppercase tracking-wider text-textSecondary mb-1.5">
+                    Official Credly Verification URL
+                </label>
+                <div class="flex gap-2">
+                    <input id="credly-url-input" type="url" readonly value="https://www.credly.com/badges/dd49525d-150b-4a82-9bd0-6c3700cbefce/linked_in_profile" class="w-full px-3 py-2 rounded-lg bg-bgMain border border-borderSubtle font-mono text-xs text-textPrimary focus:outline-none focus:border-accentSky" />
+                    <a id="credly-launch-btn" href="https://www.credly.com/badges/dd49525d-150b-4a82-9bd0-6c3700cbefce/linked_in_profile" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center px-4 py-2 rounded-lg bg-emeraldBadge hover:bg-emeraldBadge/90 text-bgMain font-mono text-xs font-semibold transition-colors">
+                        Verify ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clipboard Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center space-x-2.5 px-4 py-3 rounded-xl bg-surfaceElevated border border-accentSky/40 shadow-xl">
+            <span class="w-2 h-2 rounded-full bg-emeraldBadge"></span>
+            <span id="toast-message" class="font-mono text-xs text-textPrimary">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Skill Matrix Category Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selectedFilter = btn.getAttribute('data-filter');
+
+                // Update active pill styling
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-accentSky/15', 'border-accentSky/50', 'text-accentSky');
+                    b.classList.add('bg-surface', 'border-borderSubtle', 'text-textSecondary');
+                });
+                btn.classList.remove('bg-surface', 'border-borderSubtle', 'text-textSecondary');
+                btn.classList.add('bg-accentSky/15', 'border-accentSky/50', 'text-accentSky');
+
+                // Filter cards
+                skillCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (selectedFilter === 'all' || category === selectedFilter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Certification Modal Logic
+        const certModal = document.getElementById('cert-modal');
+        const credlyInput = document.getElementById('credly-url-input');
+        const credlyLaunchBtn = document.getElementById('credly-launch-btn');
+
+        credlyInput.addEventListener('input', (e) => {
+            credlyLaunchBtn.href = e.target.value || '#';
+        });
+
+        function openCertModal() {
+            certModal.classList.remove('hidden');
+            certModal.classList.add('flex');
+        }
+
+        function closeCertModal() {
+            certModal.classList.add('hidden');
+            certModal.classList.remove('flex');
+        }
+
+        certModal.addEventListener('click', (e) => {
+            if (e.target === certModal) {
+                closeCertModal();
+            }
+        });
+
+        // Safe Clipboard Copy with Toast Feedback
+        let toastTimeout;
+        function copyToClipboard(text, message) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Unable to copy text');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
